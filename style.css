@@ -1,0 +1,363 @@
+
+/* 모든 요소의 크기 계산을 쉽게 만들어요 */
+* {
+  box-sizing: border-box;
+}
+
+/* 웹사이트 전체 배경 */
+body {
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+
+  font-family: "Arial", sans-serif;
+
+  background: linear-gradient(
+    135deg,
+    #ffe2ec,
+    #e5dcff,
+    #d8f5ff
+  );
+
+  color: #514269;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 웹사이트를 담는 상자 */
+.container {
+  width: 100%;
+  max-width: 650px;
+
+  background: #ffffff;
+  padding: 35px 25px;
+
+  border-radius: 30px;
+
+  box-shadow: 0 12px 35px rgba(90, 60, 120, 0.15);
+
+  text-align: center;
+}
+
+/* 화면 기본 모양 */
+.screen {
+  width: 100%;
+}
+
+/* 숨겨진 화면 */
+.hidden {
+  display: none;
+}
+
+/* 반짝이는 장식 */
+.sparkle {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+/* 제목 */
+h1 {
+  color: #9254c8;
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+/* 작은 제목 */
+.subtitle {
+  font-size: 23px;
+  font-weight: bold;
+  color: #ef829e;
+}
+
+/* 설명 글 */
+.description {
+  font-size: 16px;
+  color: #777;
+  line-height: 1.7;
+}
+
+/* 기분 버튼들을 담는 공간 */
+.mood-list {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 13px;
+
+  margin: 25px 0;
+}
+
+/* 기분 버튼 */
+.mood-button {
+  border: 2px solid #eadcf8;
+  background: #faf5ff;
+
+  padding: 18px 10px;
+
+  border-radius: 17px;
+
+  font-size: 18px;
+  font-weight: bold;
+
+  color: #75549b;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+/* 마우스를 올렸을 때 */
+.mood-button:hover {
+  background: #f0ddff;
+  transform: translateY(-3px);
+}
+
+/* 선택된 기분 버튼 */
+.mood-button.selected {
+  background: #d9b8ff;
+  border-color: #995bd0;
+  color: #442568;
+
+  transform: scale(1.04);
+}
+
+/* 마법의 문 공간 */
+.door-area {
+  margin: 25px 0;
+}
+
+/* 문 그림 */
+.door {
+  width: 130px;
+  height: 180px;
+
+  margin: 0 auto;
+
+  background: linear-gradient(
+    135deg,
+    #b77948,
+    #754126
+  );
+
+  border: 8px solid #63391f;
+
+  border-radius: 65px 65px 5px 5px;
+
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: space-around;
+
+  box-shadow: 5px 8px 12px rgba(0, 0, 0, 0.2);
+
+  animation: doorFloat 2s infinite ease-in-out;
+}
+
+/* 문이 살짝 위아래로 움직여요 */
+@keyframes doorFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* 문 위쪽 별 */
+.door-top {
+  font-size: 30px;
+  margin-top: 10px;
+}
+
+/* 문 손잡이 */
+.door-knob {
+  width: 14px;
+  height: 14px;
+
+  background: gold;
+  border-radius: 50%;
+
+  position: absolute;
+
+  right: 15px;
+  top: 90px;
+}
+
+/* 문 아래쪽 장식 */
+.door-bottom {
+  font-size: 25px;
+}
+
+/* 문 안내 글 */
+.door-area p {
+  color: #9674b2;
+  font-weight: bold;
+}
+
+/* 큰 버튼 */
+.main-button {
+  width: 100%;
+
+  padding: 19px;
+
+  border: none;
+  border-radius: 18px;
+
+  background: linear-gradient(
+    90deg,
+    #a66bea,
+    #ef8bb5
+  );
+
+  color: white;
+
+  font-size: 19px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  box-shadow: 0 6px 15px rgba(150, 90, 200, 0.25);
+
+  transition: 0.2s;
+}
+
+/* 큰 버튼에 마우스를 올렸을 때 */
+.main-button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+}
+
+/* 기분을 고르기 전에는 버튼을 흐리게 */
+.main-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 안내 문장 */
+.guide-text {
+  font-size: 14px;
+  color: #999;
+  margin-top: 15px;
+}
+
+/* 열린 문 */
+.open-door {
+  font-size: 85px;
+  margin: 20px 0;
+
+  animation: doorOpen 0.8s ease;
+}
+
+/* 문이 나타나는 움직임 */
+@keyframes doorOpen {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(-15deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+/* 선택한 기분 */
+.selected-mood {
+  color: #e47da0;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* 응원 메시지 상자 */
+.message-card {
+  background: linear-gradient(
+    135deg,
+    #fff0f6,
+    #f0eaff
+  );
+
+  border-radius: 25px;
+
+  padding: 30px 18px;
+
+  margin: 25px 0;
+}
+
+/* 하트 */
+.heart {
+  font-size: 45px;
+}
+
+/* 메시지 제목 */
+.message-card h2 {
+  color: #9254c8;
+  font-size: 21px;
+}
+
+/* 응원 문장 */
+.message-text {
+  color: #61447b;
+
+  font-size: 22px;
+  font-weight: bold;
+
+  line-height: 1.7;
+}
+
+/* 행운 별 */
+.lucky-text {
+  color: #df9d35;
+  font-weight: bold;
+  font-size: 17px;
+}
+
+/* 마지막 응원 문장 */
+.ending-text {
+  color: #e47da0;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+/* 아래쪽 글 */
+footer {
+  margin-top: 35px;
+
+  color: #b49bc9;
+  font-size: 13px;
+}
+
+/* 스마트폰에서도 예쁘게 보이도록 해요 */
+@media (max-width: 480px) {
+
+  body {
+    padding: 12px;
+  }
+
+  .container {
+    padding: 25px 15px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  .subtitle {
+    font-size: 20px;
+  }
+
+  .mood-button {
+    font-size: 16px;
+    padding: 17px 5px;
+  }
+
+  .message-text {
+    font-size: 19px;
+  }
+
+}
