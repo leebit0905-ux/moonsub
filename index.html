@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>오늘의 마음 문</title>
+
+  <!-- CSS 파일 연결하기 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 웹사이트 전체를 담는 상자 -->
+  <main class="container">
+
+    <!-- 첫 번째 화면 -->
+    <section id="mainScreen" class="screen">
+
+      <div class="sparkle">✨ 🌈 ✨</div>
+
+      <h1>🚪 오늘의 마음 문</h1>
+
+      <p class="subtitle">
+        오늘은 어떤 기분인가요?
+      </p>
+
+      <p class="description">
+        지금 내 마음과 가장 가까운 기분을 골라보세요!
+      </p>
+
+      <!-- 기분을 고르는 버튼들 -->
+      <div class="mood-list">
+
+        <button class="mood-button" data-mood="happy">
+          😄 행복해요
+        </button>
+
+        <button class="mood-button" data-mood="sad">
+          😢 슬퍼요
+        </button>
+
+        <button class="mood-button" data-mood="angry">
+          😡 화나요
+        </button>
+
+        <button class="mood-button" data-mood="tired">
+          😴 피곤해요
+        </button>
+
+        <button class="mood-button" data-mood="worried">
+          😟 걱정돼요
+        </button>
+
+        <button class="mood-button" data-mood="excited">
+          🤩 신나요
+        </button>
+
+      </div>
+
+      <!-- 마법의 문 그림 -->
+      <div class="door-area">
+        <div class="door">
+          <div class="door-top">🌟</div>
+          <div class="door-knob"></div>
+          <div class="door-bottom">🚪</div>
+        </div>
+        <p>마법의 문이 기다리고 있어요!</p>
+      </div>
+
+      <!-- 문 열기 버튼 -->
+      <button id="openDoorButton" class="main-button" disabled>
+        🚪 마음의 문 열기!
+      </button>
+
+      <p id="guideText" class="guide-text">
+        먼저 오늘의 기분을 골라주세요.
+      </p>
+
+    </section>
+
+    <!-- 두 번째 화면: 응원 메시지 -->
+    <section id="resultScreen" class="screen hidden">
+
+      <div class="sparkle">🎉 ✨ 🎉</div>
+
+      <h1>마법의 문이 열렸어요!</h1>
+
+      <div class="open-door">🚪✨</div>
+
+      <p id="selectedMood" class="selected-mood">
+        오늘의 기분
+      </p>
+
+      <div class="message-card">
+
+        <div class="heart">💖</div>
+
+        <h2>오늘의 응원 메시지</h2>
+
+        <p id="messageText" class="message-text">
+          당신은 정말 멋진 사람이에요!
+        </p>
+
+        <p id="luckyText" class="lucky-text">
+          ⭐ 오늘의 행운 별 ⭐
+        </p>
+
+      </div>
+
+      <p class="ending-text">
+        오늘도 당신을 응원할게요! 💕
+      </p>
+
+      <!-- 처음 화면으로 돌아가는 버튼 -->
+      <button id="againButton" class="main-button">
+        🔄 다른 기분으로 다시 하기
+      </button>
+
+    </section>
+
+    <!-- 아래쪽 작은 안내 -->
+    <footer>
+      Made with 💗 for everyone
+    </footer>
+
+  </main>
+
+  <!-- JavaScript 파일 연결하기 -->
+  <script src="script.js"></script>
+
+</body>
+</html>
